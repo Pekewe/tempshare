@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempShare - 创建房间</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TempShare</h1>
+      <p class="subtitle">临时文件共享 - 安全、便捷、有时效</p>
+      <nav>
+        <a href="/">文件上传</a>
+        <a href="/room/create" class="active">创建房间</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>创建共享房间</h2>
+        <p class="desc">创建一个临时房间，与同伴实时聊天和分享文件</p>
+
+        <div class="form-group">
+          <label for="roomName">房间名称</label>
+          <input type="text" id="roomName" placeholder="给房间取个名字" maxlength="30">
+        </div>
+
+        <div class="form-group">
+          <label for="roomPassword">房间密码（必填，最多8位）</label>
+          <input type="text" id="roomPassword" placeholder="输入房间密码" maxlength="8">
+        </div>
+
+        <button class="btn btn-primary" id="createBtn">创建房间</button>
+        <div class="error-message" id="errorMsg" style="display:none"></div>
+      </div>
+
+      <div class="card" id="joinCard">
+        <h2>加入已有房间</h2>
+        <div class="form-group">
+          <label for="joinRoomId">房间号</label>
+          <input type="text" id="joinRoomId" placeholder="输入4位房间号" maxlength="4">
+        </div>
+        <div class="form-group">
+          <label for="joinRoomPassword">房间密码（如果需要）</label>
+          <input type="text" id="joinRoomPassword" placeholder="输入房间密码" maxlength="8">
+        </div>
+        <button class="btn btn-secondary" id="joinBtn">加入房间</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>TempShare - 临时文件共享系统</p>
+    </footer>
+  </div>
+
+  <script src="/js/room-create.js"></script>
+</body>
+</html>

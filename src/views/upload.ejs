@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempShare - 文件上传</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TempShare</h1>
+      <p class="subtitle">临时文件共享 - 安全、便捷、有时效</p>
+      <nav>
+        <a href="/" class="active">文件上传</a>
+        <a href="/room/create">创建房间</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>上传文件</h2>
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            <p>拖拽文件到此处或点击选择</p>
+            <p class="hint">支持图片、文档、压缩包、视频、音频等常见格式</p>
+          </div>
+          <input type="file" id="fileInput" style="display:none">
+        </div>
+
+        <div class="file-info" id="fileInfo" style="display:none">
+          <p><strong>已选择：</strong><span id="fileName"></span></p>
+          <p><strong>大小：</strong><span id="fileSize"></span></p>
+        </div>
+
+        <div class="form-group">
+          <label for="expireMinutes">过期时间</label>
+          <select id="expireMinutes">
+            <option value="10">10 分钟</option>
+            <option value="30">30 分钟</option>
+            <option value="60" selected>1 小时</option>
+            <option value="180">3 小时</option>
+            <option value="360">6 小时</option>
+            <option value="720">12 小时</option>
+            <option value="1440">1 天</option>
+            <option value="4320">3 天</option>
+            <option value="10080">7 天</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="uploadBtn" disabled>开始上传</button>
+
+        <div class="progress-bar" id="progressBar" style="display:none">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText" style="display:none"></p>
+      </div>
+
+      <div class="card result-card" id="resultCard" style="display:none">
+        <h2>上传成功！</h2>
+        <div class="result-info">
+          <p><strong>下载链接：</strong><span id="resultUrl"></span></p>
+          <p><strong>提取密码：</strong><span class="password" id="resultPassword"></span></p>
+          <p><strong>过期时间：</strong><span id="resultExpire"></span></p>
+        </div>
+        <button class="btn btn-secondary" id="copyBtn">复制链接和密码</button>
+        <button class="btn btn-primary" id="uploadAgainBtn">继续上传</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>TempShare - 临时文件共享系统 | 文件将自动过期清理</p>
+    </footer>
+  </div>
+
+  <script src="/js/upload.js"></script>
+</body>
+</html>
